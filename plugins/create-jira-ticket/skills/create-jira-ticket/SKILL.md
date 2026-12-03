@@ -105,8 +105,10 @@ Read `references/ticket-template.md` and assemble the **Description** body:
   - **Cover the unhappy paths.** Alongside the success path, draft criteria for invalid input,
     boundaries, empty state, permissions and failing dependencies wherever they apply — see "Cover
     the unhappy paths" in the template. A brief rarely mentions them; that is exactly why you add them.
-  - **Flag what you inferred.** Mark every criterion that the brief did not state directly with
-    *(inferred)* in the preview, so the user verifies it instead of approving invented behaviour.
+  - **Mark what you added.** A criterion the brief did not state directly gets a trailing
+    *(to confirm)* in the preview, so the user verifies it instead of approving invented behaviour.
+    If it needs a decision someone else has to make, raise an Action Point instead of a criterion —
+    see "Criteria to confirm" in the template.
   - **Sentry follow-up:** if the ticket references any Sentry issue(s) (e.g. a link in the Data
     section or mentioned in the brief), add a criterion that the linked Sentry issue is **Resolved**
     once the work is done — e.g. *Once this ticket is delivered, the linked Sentry issue is marked

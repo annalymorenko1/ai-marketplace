@@ -99,7 +99,7 @@ each property below. A criterion that fails one is rewritten, split, or moved �
 | **Unambiguous** | Every reader would verify it the same way. No vague words (see below), no undefined terms. | Replace the vague word with a concrete value, message, or state. |
 | **Testable** | A QA can run one check against the running system and get a clear pass or fail. | Name the observable result: the exact message, the visible state, the number. |
 | **Complete** | The trigger, the condition, and the expected result are all stated; nothing has to be guessed. | Add the missing part, or raise an Action Point if only someone else can supply it. |
-| **Correct** | It reflects what the user or the brief actually asked for. | If you inferred it, flag it (see "Inferred criteria"). |
+| **Correct** | It reflects what the user or the brief actually asked for. | If the brief didn't state it, mark it or move it (see "Criteria to confirm"). |
 | **Necessary** | Removing it would lose a behaviour someone needs. | Drop it. |
 | **Feasible** | Nothing in the brief or codebase suggests it cannot be built as stated. | Raise an Action Point describing the doubt. |
 | **Consistent** | It does not contradict another criterion, the Expected Result, or the Context. | Resolve it, or raise an Action Point naming both sides. |
@@ -130,9 +130,20 @@ every behaviour in the ticket, ask which of these apply and add a criterion for 
 Skip a category only when it genuinely cannot occur for this ticket, not because the brief didn't
 mention it.
 
-**Inferred criteria.** When a criterion is not directly stated in the brief but inferred by you
-(typically the unhappy paths above), mark it in the preview — e.g. a trailing *(inferred)* — so the
-user confirms it rather than skims past it. Remove the marker before creating the ticket.
+**Criteria to confirm.** When a criterion is not directly stated in the brief but added by you
+(typically the unhappy paths above), decide which kind it is:
+
+* **An obvious consequence** — anyone on the team would answer it the same way (an empty required
+  field shows an error and nothing is saved). Keep it as a criterion and mark it with a trailing
+  *(to confirm)* in the preview, so the user confirms it rather than skims past it. Remove the marker
+  before creating the ticket.
+* **A decision someone else has to make** — the behaviour could reasonably go more than one way
+  (does a changed email need confirmation before it takes effect?). Do not write it as a criterion:
+  raise it as an Action Point instead, saying who decides and what changes depending on the answer.
+  A guessed criterion here is exactly the silent commitment described above.
+
+The difference: a *(to confirm)* criterion is settled by the ticket author with a yes or no in the
+preview; an Action Point waits for an answer from someone else and stays on the ticket until it comes.
 
 **Sentry follow-up criterion (conditional):** if the ticket references any Sentry issue(s) — a link
 in the bug `## Data` section, or mentioned in the brief — add a criterion that the issue must be
