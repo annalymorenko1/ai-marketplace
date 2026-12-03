@@ -131,6 +131,16 @@ After:
 
 The rule itself lives in the Outcome section, so the intro doesn't repeat it. The criteria table already covers "valid identifier" and "JSON key", so the pros and cons drop them. Who built it and who found it doesn't change the decision. Report: 114 → 49 words, and list those 3 removals.
 
+## Page written through a tool (budget: 300 words)
+
+Before: a design section is drafted straight into the wiki's update call. It has a rules list, a per-service table, a delivery table and an error table. Nobody counts it, because no chat reply is being sent. It goes live at about 900 words.
+
+After: before the update call, the draft is saved to a temp file and measured.
+
+> wc -w section.txt: 912 words, budget 300.
+
+The rules list repeats the decision log, so it goes. The delivery table keeps ticket, status and links, without the explanations. The page goes live at 290 words, and every decision and link is still there.
+
 ## When not to cut
 
 Before:

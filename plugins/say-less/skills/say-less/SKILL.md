@@ -25,7 +25,7 @@ Count every prose word, list items and table cells included. Code, commands, pat
 | PR or MR description | 80 words |
 | Commit message body | 40 words |
 | Ticket or work item | 40 words per section |
-| Plan or design document | 300 words |
+| Plan or design document, or the text you add to one | 300 words |
 | Memory file or note | 150 words |
 | Shortening existing text | 50% fewer words |
 
@@ -66,8 +66,10 @@ Code, commands, paths, config, log lines, quotes and error messages. The user's 
 
 ## Before you send
 
+Prose you put into a tool call that publishes or posts (a page, ticket, comment, message, PR or commit) is output too. Run these steps before that call, not only before a chat reply.
+
 1. Name the output type and its budget.
-2. Count the prose words, lists and tables included.
+2. Count the prose words, lists and tables included. Measure with `wc -w`; don't estimate.
 3. Over budget: cut background first, then evidence, then move the rest behind "N more".
 4. Check that every must-have fact is still there and nothing is said twice.
 
