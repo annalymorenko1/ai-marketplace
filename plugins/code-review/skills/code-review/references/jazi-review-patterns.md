@@ -262,6 +262,26 @@ Business rules and invariant checks belong in entities and value objects. Contro
 
 When fixing issues, address the root cause, not the symptom. If bad data reaches a template, the fix belongs where the data enters the system — not in the template.
 
+### 56. Another system's name stays inside its gateway
+
+The name of an external system, vendor or another module appears only in the gateway (adapter, ACL) that talks to it. Anywhere else in the consuming module it is a **MUST**: contract and method names, test doubles, properties, constants, feature keys, frontend constants and test names use the module's own term for the concept. If the vendor changes, only the gateway and its test should change.
+
+Inside the gateway the name is fine: it imports the other side's types, reads its flags and names its values. A word may stay when it also means something in the consuming module (`reserve`, `release`); a word that only makes sense in the vendor's protocol does not.
+
+```php
+// BAD: the vendor name reaches the module's own contract
+interface PaymentEligibilityInterface
+{
+    public function isHandledByAcmePay(int $customerId): bool;
+}
+
+// GOOD: the module's term; only AcmePayEligibilityGateway knows the vendor
+interface PaymentEligibilityInterface
+{
+    public function isHandledByPaymentProvider(int $customerId): bool;
+}
+```
+
 ---
 
 ## MUST — Value Objects

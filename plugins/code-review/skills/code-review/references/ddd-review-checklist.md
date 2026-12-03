@@ -98,6 +98,7 @@ Not violations: the Guard step (entitlement, ownership, existence), `if`s on app
 
 ### Ubiquitous Language Violations
 - Class/method names using technical jargon instead of domain terminology
+- The name of an external system or another module used outside the gateway that talks to it
 - Inconsistent naming: same concept called different things in different places
 - Generic names (Manager, Handler, Processor, Helper, Utils) where domain-specific names exist
 
