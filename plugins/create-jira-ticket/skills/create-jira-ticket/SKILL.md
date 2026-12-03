@@ -102,6 +102,13 @@ Read `references/ticket-template.md` and assemble the **Description** body:
     naming conventions, types and nullability, internal payload structure — are not acceptance
     criteria and belong in the Implementation Plan. The template's "What is not an acceptance
     criterion" section lists the recurring offenders; read it before drafting.
+  - **Cover the unhappy paths.** Alongside the success path, draft criteria for invalid input,
+    boundaries, empty state, permissions and failing dependencies wherever they apply — see "Cover
+    the unhappy paths" in the template. A brief rarely mentions them; that is exactly why you add them.
+  - **Mark what you added.** A criterion the brief did not state directly gets a trailing
+    *(to confirm)* in the preview, so the user verifies it instead of approving invented behaviour.
+    If it needs a decision someone else has to make, raise an Action Point instead of a criterion —
+    see "Criteria to confirm" in the template.
   - **Sentry follow-up:** if the ticket references any Sentry issue(s) (e.g. a link in the Data
     section or mentioned in the brief), add a criterion that the linked Sentry issue is **Resolved**
     once the work is done — e.g. *Once this ticket is delivered, the linked Sentry issue is marked
@@ -169,7 +176,11 @@ detail.
 - Then show the user the **full assembled ticket** for approval: project + issue type, summary,
   parent (if any), every description section rendered, and any labels/components. Before showing it,
   sanity-check the summary against `references/ticket-title-rules.md` (verb/subject-led, one outcome,
-  understandable without opening, within length). Wait for an explicit "yes / go /
+  understandable without opening, within length). Also run every acceptance criterion through the
+  "Quality checklist for every criterion" in `references/ticket-template.md` — atomic, unambiguous
+  (no vague words), testable, complete, correct, necessary, feasible, consistent — and check that the
+  unhappy paths are covered. Fix what fails before showing the preview; if a fix needs information
+  only someone else has, raise an Action Point instead of guessing. Wait for an explicit "yes / go /
   looks good" before creating anything. This is non-negotiable — creating a ticket is a real action
   in a shared tracker. If they want changes, revise and re-show.
 
