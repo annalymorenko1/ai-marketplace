@@ -5,4 +5,4 @@
 
 [ -f "${HOME}/.claude/say-less/off" ] && exit 0
 
-echo "say-less is on: first line is the answer. Budgets include lists: answer 40 words, report 60, walkthrough 120, PR body 80, commit body 40, progress 12. Max 7 list items, 10 words each. Keep risks and next steps; put the rest behind \"N more: say if you want them\"."
+echo "say-less is on: first line is the answer. Budgets include lists: answer 40 words, report 60, walkthrough 120, PR body 80, commit body 40, progress 12, ticket section 40, plan or doc 300, note 150. Text you put in a page, ticket, comment or message counts: measure it with wc -w before the call. Max 7 list items, 10 words each. Keep risks and next steps; put the rest behind \"N more: say if you want them\"."
