@@ -6,6 +6,7 @@ Turn a one- or two-sentence brief into a properly structured Jira ticket — and
 
 - **Standard template** — `Context`, `Expected Result`, and numbered, full-sentence acceptance criteria every time, plus bug-only `Data` / `Steps to Reproduce` / `Actual Result` sections
 - **Acceptance criteria that QA can actually verify** — naming conventions, types and nullability, and internal structure are kept out of the criteria and pushed into the `Implementation Plan`, and a criterion never pre-commits the team to a decision nobody has taken yet
+* **Acceptance criteria quality checklist** — every criterion is checked for being atomic, unambiguous (no vague words like "fast" or "properly"), testable, complete, correct, necessary, feasible and consistent before the preview; unhappy paths (invalid input, boundaries, empty state, permissions, failing dependencies) are covered, and criteria the skill inferred rather than read from the brief are flagged for confirmation
 - **`Action Points` for what isn't settled** — a visible section for the questions another team has to answer before the work is buildable, retired as each one is answered
 - **Optional expanders** — `QA Notes` (endpoints and CLI commands) and `Implementation Plan` render as collapsed expanders via ADF, keeping the ticket scannable
 - **Site- and project-agnostic** — the Jira site, project, and board come from your saved preferences or a quick discovery step, never hard-coded

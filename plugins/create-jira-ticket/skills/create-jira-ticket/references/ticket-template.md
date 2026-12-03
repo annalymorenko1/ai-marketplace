@@ -90,6 +90,50 @@ distinct verifiable behaviour as its own numbered item so a reviewer can point a
 to shorten the list makes sign-off harder, not easier. A ticket may legitimately end with two criteria
 or with six.
 
+**Quality checklist for every criterion.** Before a criterion goes into the preview, check it against
+each property below. A criterion that fails one is rewritten, split, or moved — not shipped as is.
+
+| Property | The criterion passes when… | Typical fix |
+|---|---|---|
+| **Atomic** | It states exactly one behaviour. If it needs "and" / "or" to join two outcomes, it is two criteria. | Split into separate numbered items. |
+| **Unambiguous** | Every reader would verify it the same way. No vague words (see below), no undefined terms. | Replace the vague word with a concrete value, message, or state. |
+| **Testable** | A QA can run one check against the running system and get a clear pass or fail. | Name the observable result: the exact message, the visible state, the number. |
+| **Complete** | The trigger, the condition, and the expected result are all stated; nothing has to be guessed. | Add the missing part, or raise an Action Point if only someone else can supply it. |
+| **Correct** | It reflects what the user or the brief actually asked for. | If you inferred it, flag it (see "Inferred criteria"). |
+| **Necessary** | Removing it would lose a behaviour someone needs. | Drop it. |
+| **Feasible** | Nothing in the brief or codebase suggests it cannot be built as stated. | Raise an Action Point describing the doubt. |
+| **Consistent** | It does not contradict another criterion, the Expected Result, or the Context. | Resolve it, or raise an Action Point naming both sides. |
+
+**Vague words.** These almost always mean the criterion is not yet verifiable: *fast, quickly, easy,
+user-friendly, intuitive, flexible, appropriate, properly, correctly, etc., and so on, if needed, as
+required, normally, usually, should be able to, supports* (without saying what). Replace each with
+the concrete thing a reviewer would observe:
+
+| Vague | Verifiable |
+|---|---|
+| The page loads quickly. | The report page renders within 2 seconds for an account with 500 locations. |
+| The form handles invalid input properly. | When the email field is empty and the user clicks Save, "Email is required" is shown under the field and the form is not submitted. |
+| The export supports large files. | An export of 100,000 rows completes and the downloaded file contains all 100,000 rows. |
+
+If the concrete value isn't known yet (no one has decided the threshold), that is an Action Point, not
+a vaguer criterion.
+
+**Cover the unhappy paths.** A criteria list that describes only the success path is incomplete. For
+every behaviour in the ticket, ask which of these apply and add a criterion for each that does:
+
+* invalid or missing input — what the user sees, and that nothing is saved;
+* boundary values — the minimum, the maximum, and one step past each;
+* no data / empty state;
+* insufficient permissions — a user without access sees what, and cannot do what;
+* a failing dependency — what the user sees when the upstream call fails or times out.
+
+Skip a category only when it genuinely cannot occur for this ticket, not because the brief didn't
+mention it.
+
+**Inferred criteria.** When a criterion is not directly stated in the brief but inferred by you
+(typically the unhappy paths above), mark it in the preview — e.g. a trailing *(inferred)* — so the
+user confirms it rather than skims past it. Remove the marker before creating the ticket.
+
 **Sentry follow-up criterion (conditional):** if the ticket references any Sentry issue(s) — a link
 in the bug `## Data` section, or mentioned in the brief — add a criterion that the issue must be
 **Resolved** once the work is done. Name the specific issue when known. Example:
