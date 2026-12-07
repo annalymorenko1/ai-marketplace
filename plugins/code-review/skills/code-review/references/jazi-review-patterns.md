@@ -224,7 +224,7 @@ $this->accessPrecondition->ensureOwned(folderId: $command->folderId, ownerId: $c
 $document = $this->documentStorage->save($command->path);
 ```
 
-### 56. A domain process declares its port in the Domain
+### 57. A domain process declares its port in the Domain
 
 An interface that a business process needs from the outside (a billing service, a provider) lives in the Domain, next to the Domain Services (e.g. `Domain\Service`), and Infrastructure implements it. Placing it in an Application contract namespace is a **MUST**. A domain layer gets no separate `Contract` namespace for it.
 
@@ -245,7 +245,7 @@ public function reserve(CustomerId $customerId, int $cost): ReservationDto;
 public function reserve(CustomerId $customerId, Cost $cost): ReservationId;
 ```
 
-### 57. A lookup only looks up
+### 58. A lookup only looks up
 
 A method named for a lookup (`get*`, `find*`, `load*`, `*Id()`, `*Uuid()`) returns the data it names. Returning `null`, empty or a default because a feature flag, a setting or an eligibility check says so is a **MUST**: the caller cannot see that a decision was made. Give the decision its own named method or contract, and call it before the lookup. `null` for data that is really missing is fine.
 
@@ -299,6 +299,26 @@ Business rules and invariant checks belong in entities and value objects. Contro
 ### 24. Focus on cause, not effect
 
 When fixing issues, address the root cause, not the symptom. If bad data reaches a template, the fix belongs where the data enters the system — not in the template.
+
+### 56. Another system's name stays inside its gateway
+
+The name of an external system, vendor or another module appears only in the gateway (adapter, ACL) that talks to it. Anywhere else in the consuming module it is a **MUST**: contract and method names, test doubles, properties, constants, feature keys, frontend constants and test names use the module's own term for the concept. If the vendor changes, only the gateway and its test should change.
+
+Inside the gateway the name is fine: it imports the other side's types, reads its flags and names its values. A word may stay when it also means something in the consuming module (`reserve`, `release`); a word that only makes sense in the vendor's protocol does not.
+
+```php
+// BAD: the vendor name reaches the module's own contract
+interface PaymentEligibilityInterface
+{
+    public function isHandledByAcmePay(int $customerId): bool;
+}
+
+// GOOD: the module's term; only AcmePayEligibilityGateway knows the vendor
+interface PaymentEligibilityInterface
+{
+    public function isHandledByPaymentProvider(int $customerId): bool;
+}
+```
 
 ---
 
