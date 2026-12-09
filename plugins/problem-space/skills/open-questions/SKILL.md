@@ -1,6 +1,6 @@
 ---
 name: open-questions
-description: Turns a problem analysis into a short, natural list of the open questions people must answer before work can go ahead — only the decisions and facts the source doesn't already answer or already ask, scoped to that piece of work, written the way a colleague would write them. Use it when the user explicitly asks for it — runs /problem-space:open-questions, or says things like "generate me a set of questions to answer", "what do we still need to ask", "list the open questions for the PM", "what needs answering before refinement". If no problem-analyst analysis exists in the conversation yet, it runs /problem-space:problem-analyst first. Do not use it on your own initiative, for clarifying questions you need before doing a task, or to interview the user one question at a time.
+description: Turns a problem analysis into a short, natural list of the open questions people must answer before work can go ahead — only the decisions and facts the source doesn't already answer or already ask, scoped to that piece of work, written the way a colleague would write them, with a suggested answer where the facts point to one. Use it when the user explicitly asks for it — runs /problem-space:open-questions, or says things like "generate me a set of questions to answer", "what do we still need to ask", "list the open questions for the PM", "what needs answering before refinement". If no problem-analyst analysis exists in the conversation yet, it runs /problem-space:problem-analyst first. Do not use it on your own initiative, for clarifying questions you need before doing a task, or to interview the user one question at a time.
 ---
 
 # Open questions
@@ -77,20 +77,26 @@ Blocking questions get no label or heading. Don't explain the classification any
 Read the finished list as if a colleague had written it. If anything looks generated, rewrite it.
 
 - No markers, labels, emoji, owner names, priority tags or "blocking" flags. A person signals what matters by the order. The only exception is the "Non-blocking:" paragraph from step 4.
+- Suggestions from step 6 sit inside their question, never in a separate section.
 - Each question can be answered as written. When the options are known, name them. When a current value matters, state it in a short clause.
 - Use the reader's words, not code identifiers, unless the readers are engineers.
 - Put one sentence right before the questions, two only if really needed, saying the way a person would that you have questions. Write a new one each time, fitted to the work, never a fixed phrase. For example: "I went through the current code for this, and a few things still aren't clear to me:", "Before we pick this up, I'd like to check a couple of things:" or, for a single question, "One thing I'm not sure about:".
 - Nothing after the list: no closing sentence, no note on which questions matter most, no offers to post, share or expand.
 
-## 6. Suggestions, only when asked
+## 6. Suggest an answer when one is clear
 
-Do not suggest answers unless the user asks for a suggestion. When they do, add it to the question it answers, as a short remark after the question, not as a separate block or paragraph:
+Add a suggested answer to a question when the facts point to one answer: the source, the code or today's behaviour, and you can give the reason in one sentence from those facts. If the answer depends on a business priority, a budget, taste, or facts another team holds, add no suggestion and write nothing in its place, not even "no suggestion". Most lists have some questions with a suggestion and some without; that is expected.
+
+If the user says they don't want suggestions, leave them all out.
+
+Add the suggestion to the question it answers, as a short remark after the question, not as a separate block or paragraph:
 
 > 5. If the patron doesn't borrow in time, does the offer go to the next person automatically? I suggest yes, so copies don't sit idle. I'd also add this to the acceptance criteria; they don't cover it yet.
 
 - Always write "I suggest". Never "Our suggestion", "We suggest" or "Recommendation:".
 - Keep it to the choice and one reason. The question already holds the context.
 - If the answer sets behaviour the acceptance criteria don't cover yet, say in the same remark that it belongs in them. Skip this when the criteria already cover it or the answer changes nothing they describe.
+- Don't suggest answers to the source's own open items. The reminder in item 1 only points to them.
 - On a non-blocking question, the default is not a suggestion and is always stated. If your suggestion is the default, write only the default. If it differs, write the "I suggest" remark and make the suggestion the default: "I suggest mentioning the title, so patrons can tell emails apart. Unless someone says otherwise, I'll go with that."
 
 Show the list in the chat and stop. Posting it anywhere is a separate request.
