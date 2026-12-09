@@ -51,9 +51,9 @@ export by an engineer.
 
 | # | Use case | Needed | Notes |
 |---|---|---|---|
-| 1 | A customer with up to 500k invoices gets a complete export | [NOW] | Largest customer has 310k |
-| 2 | The customer can leave the page while the export runs | [IN 6 MONTHS] | Asked for by 3 customers |
-| 3 | Export in formats other than CSV | [NEVER] | No demand; CSV opens everywhere |
+| 1 | As a customer with up to 500k invoices, I want a complete export, so that I have all my invoices in one place | [NOW] | Largest customer has 310k |
+| 2 | As a customer, I want to leave the page while the export runs, so that I can keep working | [IN 6 MONTHS] | Asked for by 3 customers |
+| 3 | As a customer, I want the export in formats other than CSV, so that I can open it in other tools | [NEVER] | No demand; CSV opens everywhere |
 
 #### Relevant data
 

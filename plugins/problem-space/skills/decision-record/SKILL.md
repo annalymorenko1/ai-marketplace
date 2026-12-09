@@ -182,6 +182,13 @@ Build the page body from [references/template.md](references/template.md):
 - **Required use cases**: concrete jobs taken from the source, numbered, each tagged `NOW`,
   `IN 6 MONTHS` or `NEVER`. The Notes cell of a `NEVER` row says why it is out of scope. When you
   had to infer a use case or a tag, say so in the preview so the user can correct it.
+  To phrase them, run `/problem-space:user-story-writer` on the jobs you took from the source, and
+  write each one as its story line: "As a <user>, I want <job>, so that <value>". Keep only that
+  line in the Use case cell; the writer's acceptance criteria, definition of done and rationale stay
+  out of the record. The writer only rewords and splits jobs: every story must trace back to the
+  source, the `NOW`, `IN 6 MONTHS` or `NEVER` tag still comes from the source or the user, and the
+  writer's priority order does not set it. A story the writer adds that the source does not
+  mention is an inferred use case: flag it in the preview or leave it out.
 - **Relevant data**: facts that separate the options — numbers, incidents, limits, deadlines —
   each with its source. If you have fewer than 2 facts, ask the user for more before writing options.
 - **Options considered** (open records only): 2 to 4 options, one column each. Fewer than 2 makes
@@ -257,7 +264,7 @@ instructions as that tool asks. Reply with the page link and one line on what wa
 - [ ] Open records are `DRAFT`, already-decided ones `DECIDED`
 - [ ] Every person is a mention with a looked-up account ID
 - [ ] Driver, approver, impact, due date and resources came from the user or the source
-- [ ] Every use case has a `NOW`, `IN 6 MONTHS` or `NEVER` lozenge
+- [ ] Every use case is a one-line user story with a `NOW`, `IN 6 MONTHS` or `NEVER` lozenge
 - [ ] Open: 2 to 4 options, each with covered `NOW` use cases, pros, cons and cost; nothing recommended
 - [ ] Decided: Outcome filled, Options considered dropped
 - [ ] No template guidance text, no implementation detail
@@ -273,6 +280,7 @@ instructions as that tool asks. Reply with the page link and one line on what wa
 | Pros and cons run together on one line | One line per pro or con, each with its `:plus:` or `:minus:` icon |
 | One option, or six | 2 to 4; merge or drop the weakest |
 | Option named after a pattern | Name it by what the system does differently |
+| Use case pasted as a full story with acceptance criteria | Keep only the "As a…, I want…, so that…" line |
 | Numbering across all subfolders | Number within the chosen subfolder only |
 | Published before the user saw it | Preview first, publish on approval |
 | Edit from a stale copy overwrote someone's change | Read the page right before every update |

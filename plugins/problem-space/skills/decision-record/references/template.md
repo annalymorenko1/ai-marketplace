@@ -11,7 +11,7 @@ real content. Nothing in *italics* and no placeholder survives into a published 
 |---|---|---|
 | Header table | Status, Impact, Driver, Approver, Contributors, Informed, Due date, Resources | Always |
 | Background | What triggered the decision and what stalls without it, 1 to 3 sentences, with links | Always |
-| Required use cases | Numbered jobs the solution must do, each tagged NOW, IN 6 MONTHS or NEVER | Always |
+| Required use cases | Numbered jobs the solution must do, each a one-line user story tagged NOW, IN 6 MONTHS or NEVER | Always |
 | Relevant data | Facts, numbers, constraints, incidents, quotes; links, not opinions | Always |
 | Options considered | 2 to 4 options as columns: Description, NOW use cases covered, Pros and cons, Estimated cost | Only while the decision is open |
 | Action items | Task list: action, owner, date | When anything is left to do |
@@ -71,7 +71,7 @@ in the Labels section of [../SKILL.md](../SKILL.md#labels). Use only those value
   </tr></thead>
   <tbody>
     <tr><td data-colwidth="49"><p>1</p></td>
-        <td data-colwidth="289"><p><!-- a job the solution must do --></p></td>
+        <td data-colwidth="289"><p><!-- a job the solution must do, as a user story: As a …, I want …, so that … --></p></td>
         <td data-colwidth="125"><p><span data-type="status" data-color="green" data-status-style="bold">NOW</span></p></td>
         <td data-colwidth="292"><p><!-- who needs it and why --></p></td></tr>
     <tr><td data-colwidth="49"><p>2</p></td>
