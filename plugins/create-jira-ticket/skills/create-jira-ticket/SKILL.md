@@ -12,7 +12,9 @@ description: >-
   tickets". Also offer to use it proactively when the user describes a bug, task, or piece of work
   that clearly belongs in a ticket, even if they don't explicitly say "Jira". The skill remembers
   which Jira site and board/project the user usually files to and reuses them, drafts the content
-  for the user to approve, and previews before writing to the tracker. Because these tickets are
+  for the user to approve, and previews before writing to the tracker. When a brief holds more than
+  one ticket's worth of work, it proposes splitting it into several smaller tickets under an Epic.
+  Because these tickets are
   read by Product Managers, it keeps code-level technicals (class names, namespaces, types) out of
   the Context, Expected Result and Acceptance Criteria sections — favouring the Implementation Plan
   for technical detail — and formats any technical tokens as inline code.
@@ -83,6 +85,14 @@ Ask the user (or infer from what they already said):
 Keep questioning light. The user chose this skill so they don't have to write the whole thing — pull
 what you need, infer the rest, and let the preview catch anything you got wrong.
 
+**One ticket or several?** Before drafting, check whether the brief is really one ticket. If it holds
+more than one independent outcome, needs "and" in its title, would carry more than about eight
+criteria, or has a part blocked by an open question while the rest could start, propose a split
+instead: show a plan of smaller tickets, cut by outcome, and wait for the user to approve it or keep
+one ticket. Read `references/splitting-into-tickets.md` for when to split, how to cut, the plan
+format, the parent Epic and the shared title prefix. The remaining steps then run for every ticket in
+the plan.
+
 ### 3. Draft the description from the template
 
 Read `references/ticket-template.md` and assemble the **Description** body:
@@ -105,6 +115,8 @@ Read `references/ticket-template.md` and assemble the **Description** body:
   - **Cover the unhappy paths.** Alongside the success path, draft criteria for invalid input,
     boundaries, empty state, permissions and failing dependencies wherever they apply — see "Cover
     the unhappy paths" in the template. A brief rarely mentions them; that is exactly why you add them.
+  - **Too many criteria means too big a ticket.** If the list grows past about eight criteria,
+    don't merge criteria to shorten it — stop and propose a split (see "One ticket or several?").
   - **Mark what you added.** A criterion the brief did not state directly gets a trailing
     *(to confirm)* in the preview, so the user verifies it instead of approving invented behaviour.
     If it needs a decision someone else has to make, raise an Action Point instead of a criterion —
@@ -164,7 +176,9 @@ detail.
   none). Accept an issue key (e.g. `ABC-123`). If the user doesn't know the key, offer to list the
   project's open epics with a quick JQL search
   (`project = <KEY> AND issuetype = Epic AND statusCategory != Done ORDER BY updated DESC`) and let
-  them pick. The parent must belong to the **same project** as the ticket.
+  them pick. The parent must belong to the **same project** as the ticket. For a split, ask once for
+  the whole set, and offer to create a new Epic when none fits (see
+  `references/splitting-into-tickets.md`).
 - Ask whether to add any **labels** or **components** (both optional — skip if the user has none).
   **Only ever apply labels that already exist** — Jira creates a brand-new label silently if you pass
   an unknown string, which pollutes the shared label set. So: never invent a label, and never add one
@@ -182,7 +196,8 @@ detail.
   unhappy paths are covered. Fix what fails before showing the preview; if a fix needs information
   only someone else has, raise an Action Point instead of guessing. Wait for an explicit "yes / go /
   looks good" before creating anything. This is non-negotiable — creating a ticket is a real action
-  in a shared tracker. If they want changes, revise and re-show.
+  in a shared tracker. If they want changes, revise and re-show. For a split, show one preview for
+  the whole set — the new Epic, if any, then every ticket in plan order — and take one approval.
 
 ### 5. Create the ticket
 
@@ -197,6 +212,10 @@ Use `createJiraIssue` with:
   labels here (validated in step 4) — never a new one.
 - **No** priority, Definition of Done, or assignee — leave them at project defaults (unassigned,
   backlog).
+
+For a split, create the new Epic first (if any), then the tickets in plan order with `parent` set to
+it, and name earlier tickets by key where a later one depends on them. If a create fails midway, stop
+and report what exists before retrying. Details in `references/splitting-into-tickets.md`.
 
 Body format:
 - **Neither QA Notes nor Implementation Plan** → `contentFormat: "markdown"`, description as markdown.
@@ -216,7 +235,8 @@ because of it. Check `renderedFields` instead (details in the reference).
 - As the **very last thing** in the creation process, always display the specific, clickable URL of
   the created ticket — `https://<jira-site>/browse/<KEY>` (build it from the resolved site) —
   alongside its key. Do this automatically every time; never ask the user whether they want the
-  link. It is the final output of the workflow.
+  link. It is the final output of the workflow. For a split, list every created ticket this way,
+  the Epic first.
 - Update the remembered preferences: keep the resolved site, set the default board (if it changed),
   and push this board to the top of the recents list.
 
@@ -291,7 +311,8 @@ preference exists when you can't find one.
 
 ## Notes
 
-- This skill **creates and updates** tickets. It does not transition them, manage issue links, or
+- This skill **creates and updates** tickets, and creates an Epic only as the parent of a split the
+  user approved. It does not transition them, manage issue links, or
   work the board. If the user asks for those, do them directly with the Jira tools; don't shoehorn
   them in here. It comments only in service of an update it just made (see "Tell the owner"), never
   as a general-purpose commenting tool.
