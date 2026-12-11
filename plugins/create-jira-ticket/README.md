@@ -43,7 +43,7 @@ It activates for changes too: "update the ticket", "reword the ACs", "add an acc
 
 ## Works well with problem-space
 
-The [`problem-space`](../problem-space) plugin covers the work before and around a ticket. Neither plugin needs the other; together they make a refinement flow:
+The [`problem-space`](../problem-space) plugin covers the work before and around a ticket. Neither plugin needs the other; together they make a refinement flow. When `problem-space` is installed, `/create-jira-ticket` offers the first two steps itself at the right moment, so you don't have to remember them:
 
 - **Unclear or large brief** — run `/problem-space:problem-analyst` first, then `/create-jira-ticket` on its findings, so the acceptance criteria come from the business rules and edge cases it uncovers rather than from a one-line brief.
 - **Before refinement** — run `/problem-space:open-questions` on the created ticket. It reads the ticket's `Action Points`, doesn't repeat them, and lists only what is still open, ready to post as a comment.

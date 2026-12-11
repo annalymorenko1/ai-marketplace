@@ -85,6 +85,16 @@ Ask the user (or infer from what they already said):
 Keep questioning light. The user chose this skill so they don't have to write the whole thing — pull
 what you need, infer the rest, and let the preview catch anything you got wrong.
 
+**Offer an analysis first when the brief leaves a lot open.** Only when the `problem-space` plugin's
+`/problem-space:problem-analyst` skill is available in this session. If the brief is a new feature
+whose business rules, users or edge cases it doesn't settle, or the user says the scope is unclear,
+offer it once before drafting: "This brief leaves a lot open. Want me to run
+`/problem-space:problem-analyst` first?" If the user accepts, run it, then draft from its findings:
+its business rules and edge cases feed the criteria, and its assumptions to validate are candidate
+Action Points, filtered like any other. Don't paste the analysis into the ticket. Don't offer it for
+a bug with clear steps or a small, well-defined task, and if the user declines, continue without it.
+When the skill isn't available, say nothing about it.
+
 **One ticket or several?** Before drafting, check whether the brief is really one ticket. If it holds
 more than one independent outcome, needs "and" in its title, would carry more than about eight
 criteria, or has a part blocked by an open question while the rest could start, propose a split
@@ -236,6 +246,12 @@ expander, so a read-back *always* looks flattened. Don't judge from it, and don'
 because of it. Check `renderedFields` instead (details in the reference).
 
 ### 6. Report back and update memory
+
+- When a created ticket has Action Points and the `problem-space` plugin's
+  `/problem-space:open-questions` skill is available in this session, add one line just before the
+  link(s): "Before refinement, `/problem-space:open-questions <KEY>` can check what's still open."
+  Use the real key; for a split, name the tickets that have Action Points. One line, no further
+  explanation. When the skill isn't available, or no ticket has Action Points, leave it out.
 
 - As the **very last thing** in the creation process, always display the specific, clickable URL of
   the created ticket — `https://<jira-site>/browse/<KEY>` (build it from the resolved site) —
