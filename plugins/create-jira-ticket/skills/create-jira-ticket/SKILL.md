@@ -120,7 +120,8 @@ Read `references/ticket-template.md` and assemble the **Description** body:
   - **Mark what you added.** A criterion the brief did not state directly gets a trailing
     *(to confirm)* in the preview, so the user verifies it instead of approving invented behaviour.
     If it needs a decision someone else has to make, raise an Action Point instead of a criterion —
-    see "Criteria to confirm" in the template.
+    blocking when the answer changes the work, non-blocking with a default when it only changes a
+    value. See "Criteria to confirm" in the template.
   - **Sentry follow-up:** if the ticket references any Sentry issue(s) (e.g. a link in the Data
     section or mentioned in the brief), add a criterion that the linked Sentry issue is **Resolved**
     once the work is done — e.g. *Once this ticket is delivered, the linked Sentry issue is marked
@@ -134,8 +135,12 @@ Read `references/ticket-template.md` and assemble the **Description** body:
     doesn't rot when the field list changes. Skip it when nothing published changes.
 - `# Action Points` — **only if the ticket cannot be fully specified yet.** A visible section (not an
   expander) holding the numbered questions that must be answered before the work is buildable —
-  typically things only another team can confirm. See the template for what qualifies and how they
-  are retired.
+  typically things only another team can confirm. Before adding a point, filter it: drop what the
+  brief or linked tickets already answer, look up what the code or docs can tell you, and drop what
+  belongs to another ticket or to the Implementation Plan. Merge parts of one decision into one
+  point, put blocking points first and non-blocking ones (safe default, value-only answer) last, and
+  suggest an answer when the facts point to one. See the template for what qualifies, these rules in
+  full, and how points are retired.
 - `# QA Notes` — **only if the ticket involves specific API endpoints or console/CLI commands.**
   Goes directly after Acceptance Criteria. List the concrete things that make a QA's testing easier:
   endpoint URLs/paths (with method), and console command names **with their parameters/flags spelled
