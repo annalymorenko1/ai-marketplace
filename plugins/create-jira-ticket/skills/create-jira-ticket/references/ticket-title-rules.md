@@ -15,7 +15,7 @@
 - Be specific enough that the ticket is understood **without opening it**
 - **60–80 characters** max
 - **One** action or outcome per title — if you need "and", it's two tickets
-- No status, priority, dates, type prefixes (`[BUG]`, `[FE]`, `[P1]`), or Epic prefixes — those belong in Jira fields
+- No status, priority, dates, type prefixes (`[BUG]`, `[FE]`, `[P1]`), or Epic prefixes — those belong in Jira fields. The one exception: tickets created together from one split share a short feature prefix (`Invoice export: …`) — see `splitting-into-tickets.md`
 - **Sentence case, no trailing period** — and no leading ticket key (Jira shows the key already)
 
 ### Technical details
